@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محامي الذكي - نظام إدارة مكتب المحاماة العصري</title>
+  <!-- خط Cairo من Google Fonts لتجربة عربية متميزة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+  <!-- حاوية التطبيق الرئيسية -->
+  <div class="app-container">
+    
+    <!-- القائمة الجانبية (Sidebar) -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <!-- أيقونة ميزان العدالة المتجهة -->
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v17M12 5l-8 3M12 5l8 3M4 8v2c0 2 2 4 4 4s4-2 4-4V8M12 8v2c0 2 2 4 4 4s4-2 4-4V8M6 21h12M12 3L9 6h6l-3-3z"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">المحامي الذكي</span>
+          <span class="logo-subtitle">إدارة القضايا والمكتب</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-item active" data-view="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>لوحة التحكم</span>
+        </a>
+        <a href="#cases" class="nav-item" data-view="cases">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM2 10h20" />
+          </svg>
+          <span>القضايا والملفات</span>
+        </a>
+        <a href="#clients" class="nav-item" data-view="clients">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>دليل العملاء</span>
+        </a>
+        <a href="#sessions" class="nav-item" data-view="sessions">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>جلسات المحاكم</span>
+        </a>
+        <a href="#calendar" class="nav-item" data-view="calendar">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>الأجندة والتقويم</span>
+        </a>
+        <a href="#financials" class="nav-item" data-view="financials">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <span>الحسابات والمالية</span>
+        </a>
+        <a href="#tasks" class="nav-item" data-view="tasks">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>لوحة المهام</span>
+        </a>
+        <a href="#documents" class="nav-item" data-view="documents">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" />
+          </svg>
+          <span>منشئ العقود والمستندات</span>
+        </a>
+        <a href="#library" class="nav-item" data-view="library">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <line x1="12" y1="6" x2="16" y2="6"/><line x1="12" y1="10" x2="16" y2="10"/>
+          </svg>
+          <span>المكتبة القانونية</span>
+        </a>
+        <a href="#settings" class="nav-item" data-view="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>الإعدادات والنسخ</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="theme-toggle-btn" title="تبديل المظهر">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span class="theme-text">الوضع الداكن</span>
+        </button>
+        
+        <div class="backup-status">
+          <span class="status-indicator online"></span>
+          <span class="status-text">تخزين محلي نشط</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي (Main Content) -->
+    <main class="main-content">
+      
+      <!-- الهيدر العلوي (Header) -->
+      <header class="app-header">
+        <div class="header-title-area">
+          <h1 id="pageTitle">لوحة التحكم</h1>
+          <p id="pageDescription">ملخص أعمال المكتب وجلسات اليوم</p>
+        </div>
+        <div class="header-actions">
+          <div class="header-datetime">
+            <span id="currentDate">--/--/----</span>
+            <span id="currentTime">--:-- --</span>
+          </div>
+          <div class="user-profile">
+            <div class="user-avatar" id="lawyerAvatarDisplay">م</div>
+            <div class="user-info">
+              <span class="user-name" id="lawyerNameDisplay">مكتب المحامي</span>
+              <span class="user-role" id="lawyerTitleDisplay">محامٍ ومستشار قانوني</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- حاويات الصفحات (View Containers) -->
+      <div class="view-viewport">
+
+        <!-- 1. لوحة التحكم (Dashboard View) -->
+        <section id="view-dashboard" class="view-pane active">
+          <!-- كروت إحصائيات زجاجية -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">إجمالي القضايا</span>
+                <span class="stat-value" id="stat-total-cases">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">جلسات هذا الشهر</span>
+                <span class="stat-value" id="stat-month-sessions">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">إجمالي الموكلين</span>
+                <span class="stat-value" id="stat-total-clients">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">صافي الأرباح (ج.م)</span>
+                <span class="stat-value text-outfit" id="stat-net-profits">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- الرسوم البيانية والأعمال اليومية -->
+          <div class="dashboard-row">
+            <!-- الرسم البياني للإيرادات والمصاريف -->
+            <div class="dashboard-box chart-box">
+              <div class="box-header">
+                <h3>الملخص المالي السنوي</h3>
+                <span class="box-subtitle">الإيرادات مقابل المصروفات</span>
+              </div>
+              <div class="chart-container" id="financeChart">
+                <!-- سيتم رسم SVG ديناميكي هنا عبر JS -->
+              </div>
+            </div>
+
+            <!-- جدول الجلسات اليومية أو العاجلة -->
+            <div class="dashboard-box table-box">
+              <div class="box-header">
+                <h3>جلسات المحكمة القادمة (أقرب 5 جلسات)</h3>
+                <button class="btn btn-outline btn-sm" onclick="navigateToView('sessions')">عرض الكل</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>القضية</th>
+                      <th>التاريخ والوقت</th>
+                      <th>المحكمة</th>
+                      <th>القاعة/الدائرة</th>
+                      <th>القرار/الطلبات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-sessions-list">
+                    <tr>
+                      <td colspan="5" class="empty-state-row">لا توجد جلسات مجدولة قريباً.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- قائمة المهام العاجلة والعملاء الجدد في لوحة التحكم -->
+          <div class="dashboard-row secondary">
+            <div class="dashboard-box">
+              <div class="box-header">
+                <h3>أحدث القضايا المضافة</h3>
+                <button class="btn btn-outline btn-sm" onclick="navigateToView('cases')">كل القضايا</button>
+              </div>
+              <div class="recent-list" id="dashboard-recent-cases">
+                <!-- أحدث القضايا مضافة ديناميكياً -->
+              </div>
+            </div>
+            <div class="dashboard-box">
+              <div class="box-header">
+                <h3>المهام المطلوبة اليوم</h3>
+                <button class="btn btn-outline btn-sm" onclick="navigateToView('tasks')">إدارة المهام</button>
+              </div>
+              <div class="tasks-summary-list" id="dashboard-tasks-list">
+                <!-- مهام اليوم -->
+              </div>
+            </div>
+            <div class="dashboard-box">
+              <div class="box-header">
+                <h3>توزيع القضايا حسب النوع</h3>
+              </div>
+              <div id="caseTypesChart">
+                <!-- سيتم رسم المخطط الدائري هنا ديناميكياً -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. القضايا والملفات (Cases View) -->
+        <section id="view-cases" class="view-pane">
+          <div class="action-bar">
+            <div class="search-filter-group">
+              <input type="text" id="caseSearch" placeholder="بحث باسم القضية، رقمها، أو الموكل..." class="input-control search-input">
+              <select id="caseTypeFilter" class="input-control select-input">
+                <option value="">كل أنواع القضايا</option>
+                <option value="مدني">مدني</option>
+                <option value="جنائي">جنائي</option>
+                <option value="أحوال شخصية">أحوال شخصية</option>
+                <option value="تجاري">تجاري</option>
+                <option value="عمالي">عمالي</option>
+                <option value="إداري">إداري</option>
+              </select>
+              <select id="caseStatusFilter" class="input-control select-input">
+                <option value="">كل الحالات</option>
+                <option value="جديدة">جديدة</option>
+                <option value="قيد النظر">قيد النظر</option>
+                <option value="مستأنفة">مستأنفة</option>
+                <option value="مغلقة">مغلقة</option>
+              </select>
+            </div>
+            <div class="buttons-group">
+              <button class="btn btn-outline" onclick="exportCasesCSV()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                تصدير Excel
+              </button>
+              <button class="btn btn-primary" onclick="openModal('caseModal')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                قضية جديدة
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive card-table">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>رقم القضية</th>
+                  <th>عنوان وموضوع القضية</th>
+                  <th>نوع القضية</th>
+                  <th>الموكل</th>
+                  <th>المحكمة/الدائرة</th>
+                  <th>الحالة</th>
+                  <th>تاريخ البدء</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="cases-list-body">
+                <!-- يتم تعبئتها ديناميكياً -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. دليل العملاء (Clients View) -->
+        <section id="view-clients" class="view-pane">
+          <div class="action-bar">
+            <div class="search-filter-group">
+              <input type="text" id="clientSearch" placeholder="البحث باسم الموكل، الهاتف، الرقم القومي..." class="input-control search-input">
+            </div>
+            <div class="buttons-group">
+              <button class="btn btn-outline" onclick="exportClientsCSV()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                تصدير Excel
+              </button>
+              <button class="btn btn-primary" onclick="openModal('clientModal')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                إضافة عميل
+              </button>
+            </div>
+          </div>
+
+          <div class="clients-cards-grid" id="clients-grid">
+            <!-- كروت العملاء يتم تعبئتها ديناميكياً -->
+          </div>
+        </section>
+
+        <!-- 4. جلسات المحاكم (Sessions View) -->
+        <section id="view-sessions" class="view-pane">
+          <div class="action-bar">
+            <div class="search-filter-group">
+              <input type="date" id="sessionDateFilter" class="input-control">
+              <select id="sessionStatusFilter" class="input-control select-input">
+                <option value="">كل الحالات</option>
+                <option value="قادمة">جلسات قادمة</option>
+                <option value="منتهية">جلسات منتهية</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('sessionModal')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              جدولة جلسة
+            </button>
+          </div>
+
+          <div class="sessions-timeline-container" id="sessions-timeline-list">
+            <!-- خط زمني ديناميكي للجلسات مرتبة من الأقرب للأبعد -->
+          </div>
+        </section>
+
+        <!-- 5. الحسابات والمالية (Financials View) -->
+        <section id="view-financials" class="view-pane">
+          <!-- كروت إجماليات مالية -->
+          <div class="financial-summary-grid">
+            <div class="fin-card income">
+              <div class="fin-header">
+                <span>إجمالي الإيرادات (الأتعاب المحصلة)</span>
+                <span class="arrow-up">▲</span>
+              </div>
+              <h2 id="fin-total-income" class="text-outfit">0.00 ج.م</h2>
+            </div>
+            <div class="fin-card expense">
+              <div class="fin-header">
+                <span>إجمالي المصروفات (التشغيلية والرسوم)</span>
+                <span class="arrow-down">▼</span>
+              </div>
+              <h2 id="fin-total-expense" class="text-outfit">0.00 ج.م</h2>
+            </div>
+            <div class="fin-card net">
+              <div class="fin-header">
+                <span>صافي الأرباح الفعلي</span>
+                <span class="percent">100%</span>
+              </div>
+              <h2 id="fin-net-profit" class="text-outfit">0.00 ج.م</h2>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <div class="search-filter-group">
+              <select id="finTypeFilter" class="input-control select-input">
+                <option value="">كل العمليات</option>
+                <option value="دخل">إيرادات / دخل</option>
+                <option value="مصروف">مصروفات</option>
+              </select>
+              <select id="finCaseFilter" class="input-control select-input">
+                <option value="">كل القضايا</option>
+              </select>
+            </div>
+            <div class="buttons-group">
+              <button class="btn btn-outline" onclick="exportFinancialsCSV()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                تصدير Excel
+              </button>
+              <button class="btn btn-success" onclick="openAddTransactionModal('دخل')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                تسجيل إيراد (أتعاب)
+              </button>
+              <button class="btn btn-danger" onclick="openAddTransactionModal('مصروف')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                سند صرف مصروف
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive card-table">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>القضية</th>
+                  <th>نوع العملية</th>
+                  <th>البند والبيان</th>
+                  <th>طريقة الدفع</th>
+                  <th>المبلغ</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="financials-list-body">
+                <!-- حركات مالية ديناميكية -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. لوحة المهام (Tasks View) - نظام كانبان للتنظيم -->
+        <section id="view-tasks" class="view-pane">
+          <div class="action-bar justify-end">
+            <button class="btn btn-primary" onclick="openModal('taskModal')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              مهمة جديدة
+            </button>
+          </div>
+
+          <div class="kanban-board">
+            <!-- بانتظار العمل -->
+            <div class="kanban-column" id="kanban-todo" ondragover="allowDrop(event)" ondrop="dropTask(event, 'todo')">
+              <div class="kanban-column-header">
+                <h3>بانتظار البدء</h3>
+                <span class="count-badge" id="todo-count">0</span>
+              </div>
+              <div class="kanban-cards-container" id="todo-tasks-container">
+                <!-- كروت المهام -->
+              </div>
+            </div>
+
+            <!-- قيد التنفيذ -->
+            <div class="kanban-column" id="kanban-in-progress" ondragover="allowDrop(event)" ondrop="dropTask(event, 'in_progress')">
+              <div class="kanban-column-header">
+                <h3>قيد العمل</h3>
+                <span class="count-badge warning" id="in-progress-count">0</span>
+              </div>
+              <div class="kanban-cards-container" id="in-progress-tasks-container">
+                <!-- كروت المهام -->
+              </div>
+            </div>
+
+            <!-- مكتملة -->
+            <div class="kanban-column" id="kanban-done" ondragover="allowDrop(event)" ondrop="dropTask(event, 'done')">
+              <div class="kanban-column-header">
+                <h3>مكتملة</h3>
+                <span class="count-badge success" id="done-count">0</span>
+              </div>
+              <div class="kanban-cards-container" id="done-tasks-container">
+                <!-- كروت المهام -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. الأجندة والتقويم القضائي (Calendar View) -->
+        <section id="view-calendar" class="view-pane">
+          <div class="calendar-layout">
+            <div class="calendar-main-box">
+              <div class="calendar-header-row">
+                <div class="calendar-nav-buttons">
+                  <button class="btn btn-outline btn-sm" onclick="changeCalendarMonth(-1)">&gt;</button>
+                  <h3 id="calendar-current-month-year">-- ----</h3>
+                  <button class="btn btn-outline btn-sm" onclick="changeCalendarMonth(1)">&lt;</button>
+                </div>
+                <div class="calendar-legend">
+                  <span class="legend-item"><span class="dot session-dot"></span>جلسات محاكمة</span>
+                  <span class="legend-item"><span class="dot task-dot"></span>مهام معلقة</span>
+                </div>
+              </div>
+              <div class="calendar-grid-header" id="calendar-days-header">
+                <div>السبت</div>
+                <div>الأحد</div>
+                <div>الاثنين</div>
+                <div>الثلاثاء</div>
+                <div>الأربعاء</div>
+                <div>الخميس</div>
+                <div>الجمعة</div>
+              </div>
+              <div class="calendar-grid-body" id="calendar-days-body">
+                <!-- سيتم ملؤه ديناميكياً عبر JS -->
+              </div>
+            </div>
+            <div class="calendar-side-panel">
+              <div class="side-panel-header">
+                <h4 id="calendar-selected-date-text">مواعيد اليوم المحدد</h4>
+                <div class="date-badges" style="margin-top: 6px;">
+                  <span class="badge" id="calendar-selected-gregorian">--/--/----</span>
+                  <span class="badge" style="background-color:rgba(212, 175, 55, 0.15); color:var(--accent-gold);" id="calendar-selected-hijri">--/--/----</span>
+                </div>
+              </div>
+              
+              <!-- أزرار الإضافة السريعة المماثلة لتقويم جوجل -->
+              <div class="calendar-quick-actions" style="display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 15px;">
+                <button class="btn btn-primary btn-sm w-full" onclick="openAddSessionFromCalendar()">
+                  + إضافة جلسة محاكمة باليوم المختار
+                </button>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-outline btn-sm" style="flex: 1; font-size: 0.8rem; padding: 6px 10px;" onclick="openAddTaskFromCalendar()">
+                    + إضافة مهمة
+                  </button>
+                  <button class="btn btn-outline btn-sm" style="flex: 1; font-size: 0.8rem; padding: 6px 10px;" onclick="openAddCaseFromCalendar()">
+                    + إضافة قضية
+                  </button>
+                </div>
+              </div>
+
+              <div class="side-panel-body" id="calendar-date-events">
+                <!-- سيتم ملؤه بفعاليات اليوم المحدد -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. منشئ المستندات (Doc Generator View) -->
+        <section id="view-documents" class="view-pane">
+          <div class="doc-generator-layout">
+            <!-- لوحة التحكم بالمدخلات والقوالب -->
+            <div class="doc-control-box">
+              <div class="form-group">
+                <label for="docTemplateSelect">اختر قالب المستند</label>
+                <select id="docTemplateSelect" class="input-control select-input" onchange="loadDocumentTemplate()">
+                  <option value="contract">عقد اتفاق على أتعاب محاماة</option>
+                  <option value="power_of_attorney">توكيل خاص في القضايا</option>
+                  <option value="lawsuit_brief">صحيفة افتتاح دعوى</option>
+                </select>
+              </div>
+
+              <div class="form-row" style="margin-bottom: 0px;">
+                <div class="form-group col-6">
+                  <label for="docClientSelect">التعبئة التلقائية (موكل)</label>
+                  <select id="docClientSelect" class="input-control select-input" onchange="autoFillDocFromClient()">
+                    <option value="">-- اختر موكلاً --</option>
+                  </select>
+                </div>
+                <div class="form-group col-6">
+                  <label for="docCaseSelect">التعبئة التلقائية (قضية)</label>
+                  <select id="docCaseSelect" class="input-control select-input" onchange="autoFillDocFromCase()">
+                    <option value="">-- اختر قضية --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="dynamic-template-fields">
+                <!-- سيتم تعبئته بالمدخلات المناسبة لكل مستند تلقائياً -->
+              </div>
+
+              <button class="btn btn-primary w-full mt-4" onclick="printGeneratedDocument()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                طباعة المستند / حفظ كـ PDF
+              </button>
+              
+              <button class="btn btn-outline w-full mt-2" onclick="exportDocumentToWord()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon" style="color: #2b579a;">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg>
+                تصدير كـ ملف Word (.doc)
+              </button>
+            </div>
+
+            <!-- المعاينة الحية للمستند المطروح للطباعة -->
+            <div class="doc-preview-container">
+              <div class="doc-preview-header">معاينة المستند المباشرة</div>
+              <div class="doc-paper" id="documentPaper">
+                <!-- محتوى الورقة المطبوعة -->
+                <div class="doc-print-header">
+                  <div class="office-print-details">
+                    <h2 id="print-header-lawyer">مكتب الأستاذ المحامي</h2>
+                    <p id="print-header-address">العنوان: جاري التحميل...</p>
+                    <p id="print-header-phone">الهاتف: جاري التحميل...</p>
+                  </div>
+                  <div class="print-logo-area">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:50px;height:50px;color:var(--accent-gold);">
+                      <path d="M12 3v17M12 5l-8 3M12 5l8 3M4 8v2c0 2 2 4 4 4s4-2 4-4V8M12 8v2c0 2 2 4 4 4s4-2 4-4V8M6 21h12"/>
+                    </svg>
+                  </div>
+                </div>
+                <hr class="doc-divider">
+                <div class="doc-print-body" id="printDocumentBody">
+                  <!-- نص العقد/المستند المعين -->
+                </div>
+                <div class="doc-print-footer">
+                  <div class="sign-block">توقيع الموكل: _________________</div>
+                  <div class="sign-block">توقيع المحامي: _________________</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 8.5 المكتبة القانونية (Legal Library View) -->
+        <section id="view-library" class="view-pane">
+          <!-- شريط الأدوات -->
+          <div class="action-bar">
+            <div class="search-filter-group">
+              <input type="text" id="librarySearch" class="input-control search-input" placeholder="ابحث باسم الملف..." oninput="filterLibrary()">
+            </div>
+            <div class="buttons-group">
+              <button class="btn btn-outline" onclick="toggleLibraryView()" id="libViewToggleBtn" title="تغيير طريقة العرض">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+              <button class="btn btn-primary" onclick="openUploadModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                رفع ملف
+              </button>
+            </div>
+          </div>
+
+          <!-- تبويبات التصنيفات -->
+          <div class="lib-category-tabs" id="libCategoryTabs">
+            <button class="lib-cat-btn active" data-cat="all" onclick="setLibraryCategory(this, 'all')">الكل</button>
+            <button class="lib-cat-btn" data-cat="civil" onclick="setLibraryCategory(this, 'civil')">قانون مدني</button>
+            <button class="lib-cat-btn" data-cat="criminal" onclick="setLibraryCategory(this, 'criminal')">قانون جنائي</button>
+            <button class="lib-cat-btn" data-cat="commercial" onclick="setLibraryCategory(this, 'commercial')">قانون تجاري</button>
+            <button class="lib-cat-btn" data-cat="labor" onclick="setLibraryCategory(this, 'labor')">قانون عمل</button>
+            <button class="lib-cat-btn" data-cat="administrative" onclick="setLibraryCategory(this, 'administrative')">قانون إداري</button>
+            <button class="lib-cat-btn" data-cat="contracts" onclick="setLibraryCategory(this, 'contracts')">📝 صيغ العقود والدعاوي</button>
+            <button class="lib-cat-btn" data-cat="other" onclick="setLibraryCategory(this, 'other')">متنوع</button>
+          </div>
+
+          <!-- حاوية ملفات المكتبة -->
+          <div id="libraryContainer" class="library-grid">
+            <!-- يتم بناؤها ديناميكياً -->
+          </div>
+        </section>
+
+        <!-- 8. الإعدادات والنسخ الاحتياطي (Settings View) -->
+        <section id="view-settings" class="view-pane">
+          <div class="settings-layout">
+            
+            <!-- إعدادات المكتب -->
+            <div class="settings-card">
+              <h3>بيانات مكتب المحامي</h3>
+              <p class="settings-card-desc">تظهر هذه البيانات على الفواتير والمستندات وعقود الأتعاب</p>
+              <form id="settings-office-form" onsubmit="saveOfficeSettings(event)">
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="setting-lawyerName">اسم المحامي/المكتب</label>
+                    <input type="text" id="setting-lawyerName" class="input-control" required placeholder="مثال: أ. أحمد منصور">
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="setting-lawyerTitle">الصفة المهنية</label>
+                    <input type="text" id="setting-lawyerTitle" class="input-control" required placeholder="مثال: محامٍ بالنقض والدستورية العليا">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="setting-lawyerPhone">رقم الهاتف</label>
+                    <input type="text" id="setting-lawyerPhone" class="input-control text-outfit" required placeholder="مثال: 0100xxxxxxx">
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="setting-lawyerEmail">البريد الإلكتروني</label>
+                    <input type="email" id="setting-lawyerEmail" class="input-control text-outfit" placeholder="example@lawfirm.com">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="setting-lawyerAddress">عنوان المكتب بالتفصيل</label>
+                  <input type="text" id="setting-lawyerAddress" class="input-control" required placeholder="مثال: القاهرة، مدينة نصر، شارع الطيران">
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">حفظ بيانات المكتب</button>
+              </form>
+            </div>
+
+            <!-- تخصيص التصنيفات والحالات للقضايا والجلسات -->
+            <div class="settings-card">
+              <h3>تخصيص التصنيفات والحالات</h3>
+              <p class="settings-card-desc">تحكم بالخيارات المتاحة في القوائم المنسدلة للقضايا وجلسات المحاكم لتناسب طبيعة عمل مكتبك</p>
+              
+              <div class="classification-settings-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 15px;">
+                <!-- تصنيف أنواع القضايا -->
+                <div class="class-panel" style="background: rgba(0,0,0,0.12); padding: 15px; border-radius: var(--border-radius-md); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 10px;">
+                  <h4 style="font-size: 0.9rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">أنواع القضايا</h4>
+                  <div id="settings-case-types-list" style="display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; padding: 2px;">
+                    <!-- سيتم بناؤه ديناميكياً -->
+                  </div>
+                  <div style="display: flex; gap: 6px; margin-top: auto; padding-top: 8px;">
+                    <input type="text" id="new-case-type-input" class="input-control" placeholder="نوع جديد..." style="width: 100%; padding: 6px 10px; font-size: 0.8rem;">
+                    <button class="btn btn-primary btn-sm" onclick="addClassificationItem('caseTypes', 'new-case-type-input')">إضافة</button>
+                  </div>
+                </div>
+
+                <!-- تصنيف حالات القضايا -->
+                <div class="class-panel" style="background: rgba(0,0,0,0.12); padding: 15px; border-radius: var(--border-radius-md); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 10px;">
+                  <h4 style="font-size: 0.9rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">حالات القضايا</h4>
+                  <div id="settings-case-statuses-list" style="display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; padding: 2px;">
+                    <!-- سيتم بناؤه ديناميكياً -->
+                  </div>
+                  <div style="display: flex; gap: 6px; margin-top: auto; padding-top: 8px;">
+                    <input type="text" id="new-case-status-input" class="input-control" placeholder="حالة جديدة..." style="width: 100%; padding: 6px 10px; font-size: 0.8rem;">
+                    <button class="btn btn-primary btn-sm" onclick="addClassificationItem('caseStatuses', 'new-case-status-input')">إضافة</button>
+                  </div>
+                </div>
+
+                <!-- تصنيف حالات الجلسات -->
+                <div class="class-panel" style="background: rgba(0,0,0,0.12); padding: 15px; border-radius: var(--border-radius-md); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 10px;">
+                  <h4 style="font-size: 0.9rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">حالات الجلسات</h4>
+                  <div id="settings-session-statuses-list" style="display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; padding: 2px;">
+                    <!-- سيتم بناؤه ديناميكياً -->
+                  </div>
+                  <div style="display: flex; gap: 6px; margin-top: auto; padding-top: 8px;">
+                    <input type="text" id="new-session-status-input" class="input-control" placeholder="حالة جديدة..." style="width: 100%; padding: 6px 10px; font-size: 0.8rem;">
+                    <button class="btn btn-primary btn-sm" onclick="addClassificationItem('sessionStatuses', 'new-session-status-input')">إضافة</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- إدارة قاعدة البيانات والتصدير/الاستيراد -->
+            <div class="settings-card danger-zone">
+              <h3>إدارة البيانات والنسخ الاحتياطي</h3>
+              <p class="settings-card-desc">تحكم بنسخك الاحتياطية وتصديرها بصيغة JSON لحمايتها من الضياع، أو استعادتها</p>
+              
+              <div class="backup-actions">
+                <div class="backup-item">
+                  <div class="backup-info">
+                    <h4>تصدير نسخة احتياطية كاملة</h4>
+                    <p>قم بتحميل ملف يحتوي على كافة بيانات مكتبك (العملاء والقضايا والمالية) على جهاز الكمبيوتر الخاص بك.</p>
+                  </div>
+                  <button class="btn btn-outline" onclick="exportDatabaseBackup()">تصدير البيانات (JSON)</button>
+                </div>
+
+                <div class="backup-item">
+                  <div class="backup-info">
+                    <h4>استيراد نسخة احتياطية من ملف</h4>
+                    <p>تحميل نسخة احتياطية محفوظة سابقاً بصيغة JSON. ملاحظة: هذا سيقوم بدمج البيانات الحالية أو استبدالها.</p>
+                  </div>
+                  <div class="file-upload-wrapper">
+                    <button class="btn btn-outline" onclick="triggerFileInput()">اختيار ملف واستعادة</button>
+                    <input type="file" id="backupFileInput" style="display: none;" accept=".json" onchange="importDatabaseBackup(event)">
+                  </div>
+                </div>
+
+                <div class="backup-item reset-action">
+                  <div class="backup-info">
+                    <h4>تهيئة التطبيق ومسح البيانات</h4>
+                    <p>حذف كافة البيانات المسجلة محلياً في قاعدة البيانات وإرجاع التطبيق لوضعه الأصلي (لا يمكن التراجع عن هذا الإجراء).</p>
+                  </div>
+                  <button class="btn btn-danger" onclick="confirmResetDatabase()">مسح كافة البيانات</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==================== النوافذ المنبثقة (Modals) ==================== -->
+
+  <!-- 1. نافذة إضافة/تعديل عميل -->
+  <div id="clientModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="clientModalTitle">إضافة عميل جديد</h3>
+        <button class="close-btn" onclick="closeModal('clientModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="clientForm" onsubmit="handleClientSubmit(event)">
+          <input type="hidden" id="client-id" value="">
+          <div class="form-group">
+            <label for="client-name">اسم الموكل ثلاثي/رباعي *</label>
+            <input type="text" id="client-name" class="input-control" required placeholder="أدخل اسم العميل بالكامل">
+          </div>
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="client-phone">رقم الهاتف الجوال *</label>
+              <input type="text" id="client-phone" class="input-control text-outfit" required placeholder="مثال: 01xxxxxxxxx">
+            </div>
+            <div class="form-group col-6">
+              <label for="client-nationalId">الرقم القومي / رقم الهوية</label>
+              <input type="text" id="client-nationalId" class="input-control text-outfit" placeholder="مثال: 29012xxxxxxxx">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="client-email">البريد الإلكتروني</label>
+            <input type="email" id="client-email" class="input-control text-outfit" placeholder="username@example.com">
+          </div>
+          <div class="form-group">
+            <label for="client-address">محل الإقامة / العنوان بالتفصيل</label>
+            <input type="text" id="client-address" class="input-control" placeholder="المحافظة - المدينة - الشارع">
+          </div>
+          <div class="form-group">
+            <label for="client-notes">ملاحظات عامة</label>
+            <textarea id="client-notes" class="input-control textarea-control" rows="3" placeholder="أي تفاصيل أو ملاحظات إضافية بخصوص العميل..."></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('clientModal')">إلغاء</button>
+            <button type="submit" class="btn btn-primary">حفظ البيانات</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. نافذة إضافة/تعديل قضية -->
+  <div id="caseModal" class="modal-overlay">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 id="caseModalTitle">إضافة قضية جديدة</h3>
+        <button class="close-btn" onclick="closeModal('caseModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="caseForm" onsubmit="handleCaseSubmit(event)">
+          <input type="hidden" id="case-id" value="">
+          
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="case-number">رقم القضية في المحكمة *</label>
+              <input type="text" id="case-number" class="input-control" required placeholder="مثال: 4567 لسنة 2026 أو 123 جنايات">
+            </div>
+            <div class="form-group col-6">
+              <label for="case-title">موضوع / عنوان القضية *</label>
+              <input type="text" id="case-title" class="input-control" required placeholder="مثال: دعوى ريع وتثبيت ملكية">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="case-clientId">الموكل في القضية *</label>
+              <select id="case-clientId" class="input-control select-input" required>
+                <option value="">اختر الموكل...</option>
+                <!-- يتم تعبئتها بالموكلين المسجلين -->
+              </select>
+            </div>
+            <div class="form-group col-6">
+              <label for="case-clientRole">صفة الموكل في الدعوى *</label>
+              <select id="case-clientRole" class="input-control select-input" required>
+                <option value="مدعي / طالب">مدعي / طالب</option>
+                <option value="مدعى عليه / مطلوب ضده">مدعى عليه / مطلوب ضده</option>
+                <option value="متهم">متهم</option>
+                <option value="مجني عليه / مدعي بالحق المدني">مجني عليه / مدعي بالحق المدني</option>
+                <option value="مستأنف">مستأنف</option>
+                <option value="مستأنف ضده">مستأنف ضده</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="case-court">اسم المحكمة ورقم الدائرة *</label>
+              <input type="text" id="case-court" class="input-control" required placeholder="مثال: محكمة جنوب القاهرة الابتدائية - الدائرة 5 مدني">
+            </div>
+            <div class="form-group col-6">
+              <label for="case-type">تصنيف ونوع القضية *</label>
+              <select id="case-type" class="input-control select-input" required>
+                <option value="مدني">مدني</option>
+                <option value="جنائي">جنائي</option>
+                <option value="أحوال شخصية">أحوال شخصية</option>
+                <option value="تجاري">تجاري</option>
+                <option value="عمالي">عمالي</option>
+                <option value="إداري">إداري</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="case-opponent">اسم الخصم</label>
+              <input type="text" id="case-opponent" class="input-control" placeholder="أدخل اسم الخصم">
+            </div>
+            <div class="form-group col-6">
+              <label for="case-opponentLawyer">محامي الخصم</label>
+              <input type="text" id="case-opponentLawyer" class="input-control" placeholder="أدخل اسم محامي الخصم">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="case-startDate">تاريخ التعاقد / البدء</label>
+              <input type="date" id="case-startDate" class="input-control">
+            </div>
+            <div class="form-group col-6">
+              <label for="case-status">حالة القضية *</label>
+              <select id="case-status" class="input-control select-input" required>
+                <option value="جديدة">جديدة</option>
+                <option value="قيد النظر">قيد النظر</option>
+                <option value="مستأنفة">مستأنفة</option>
+                <option value="مغلقة">مغلقة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="case-description">شرح وملخص تفاصيل القضية</label>
+            <textarea id="case-description" class="input-control textarea-control" rows="3" placeholder="تفاصيل الطلبات والموقف الحالي للقضية..."></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('caseModal')">إلغاء</button>
+            <button type="submit" class="btn btn-primary">حفظ القضية</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. نافذة جدولة جلسة محكمة -->
+  <div id="sessionModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="sessionModalTitle">جدولة جلسة محكمة جديدة</h3>
+        <button class="close-btn" onclick="closeModal('sessionModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="sessionForm" onsubmit="handleSessionSubmit(event)">
+          <input type="hidden" id="session-id" value="">
+          
+          <div class="form-group">
+            <label for="session-caseId">القضية المتعلقة *</label>
+            <select id="session-caseId" class="input-control select-input" required>
+              <option value="">اختر القضية...</option>
+              <!-- يتم تعبئتها ديناميكياً بالقضايا النشطة -->
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="session-date">تاريخ الجلسة *</label>
+              <input type="date" id="session-date" class="input-control" required>
+            </div>
+            <div class="form-group col-6">
+              <label for="session-time">الوقت *</label>
+              <input type="time" id="session-time" class="input-control text-outfit" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="session-hall">قاعة الجلسة</label>
+              <input type="text" id="session-hall" class="input-control" placeholder="مثال: القاعة 4">
+            </div>
+            <div class="form-group col-6">
+              <label for="session-judge">الهيئة / الدائرة</label>
+              <input type="text" id="session-judge" class="input-control" placeholder="مثال: دائرة الاستئناف">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="session-requirements">الطلبات / الواجب عمله في الجلسة</label>
+            <textarea id="session-requirements" class="input-control textarea-control" rows="2" placeholder="المذكرات القانونية المطلوبة أو المستندات المقررة تقديمها..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="session-decision">قرار أو منطوق حكم المحكمة (إذا انتهت)</label>
+            <textarea id="session-decision" class="input-control textarea-control" rows="2" placeholder="قرار المحكمة، التأجيل لتاريخ كذا للإقرار، الحكم التمهيدي، إلخ..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-12">
+              <label for="session-status">حالة الجلسة</label>
+              <select id="session-status" class="input-control select-input" required>
+                <option value="قادمة">قادمة</option>
+                <option value="منتهية">منتهية</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('sessionModal')">إلغاء</button>
+            <button type="submit" class="btn btn-primary">حفظ الجلسة</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. نافذة المعاملات المالية (إيراد/مصروف) -->
+  <div id="financialModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="financialModalTitle">تسجيل حركة مالية</h3>
+        <button class="close-btn" onclick="closeModal('financialModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="financialForm" onsubmit="handleFinancialSubmit(event)">
+          <input type="hidden" id="fin-id" value="">
+          <input type="hidden" id="fin-type" value="دخل">
+          
+          <div class="form-group" id="fin-case-select-group">
+            <label for="fin-caseId">القضية المرتبطة بها *</label>
+            <select id="fin-caseId" class="input-control select-input" required>
+              <option value="">اختر القضية...</option>
+              <!-- قضايا ديناميكية -->
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="fin-amount">المبلغ المالي (ج.م) *</label>
+              <input type="number" id="fin-amount" min="1" step="0.01" class="input-control text-outfit" required placeholder="0.00">
+            </div>
+            <div class="form-group col-6">
+              <label for="fin-date">تاريخ الحركة *</label>
+              <input type="date" id="fin-date" class="input-control" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="fin-category">البند / التصنيف *</label>
+              <select id="fin-category" class="input-control select-input" required>
+                <!-- خيارات تتغير ديناميكياً حسب نوع المعاملة -->
+              </select>
+            </div>
+            <div class="form-group col-6">
+              <label for="fin-method">طريقة الدفع *</label>
+              <select id="fin-method" class="input-control select-input" required>
+                <option value="نقدي">نقدي (كاش)</option>
+                <option value="تحويل بنكي">تحويل بنكي</option>
+                <option value="شيك">شيك بنكي</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fin-description">بيان / شرح المعاملة *</label>
+            <input type="text" id="fin-description" class="input-control" required placeholder="مثال: دفعة تعاقد أولى - أتعاب">
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('financialModal')">إلغاء</button>
+            <button type="submit" class="btn btn-primary" id="fin-submit-btn">حفظ المعاملة</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. نافذة إضافة/تعديل مهمة -->
+  <div id="taskModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="taskModalTitle">إضافة مهمة عمل جديدة</h3>
+        <button class="close-btn" onclick="closeModal('taskModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="taskForm" onsubmit="handleTaskSubmit(event)">
+          <input type="hidden" id="task-id" value="">
+          <input type="hidden" id="task-status" value="todo">
+          
+          <div class="form-group">
+            <label for="task-title">عنوان المهمة *</label>
+            <input type="text" id="task-title" class="input-control" required placeholder="أدخل عنواناً للمهمة">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="task-dueDate">تاريخ الاستحقاق</label>
+              <input type="date" id="task-dueDate" class="input-control">
+            </div>
+            <div class="form-group col-6">
+              <label for="task-priority">درجة الأهمية</label>
+              <select id="task-priority" class="input-control select-input" required>
+                <option value="عادية">عادية</option>
+                <option value="عاجلة">عاجلة جداً</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task-details">تفاصيل المهمة والمطلوب</label>
+            <textarea id="task-details" class="input-control textarea-control" rows="3" placeholder="اكتب تعليمات وإرشادات إنجاز المهمة هنا..."></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('taskModal')">إلغاء</button>
+            <button type="submit" class="btn btn-primary">حفظ المهمة</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. نافذة عرض تفاصيل الموكل (ملف العميل الكامل) -->
+  <div id="clientProfileModal" class="modal-overlay">
+    <div class="modal-box modal-lg">
+      <div class="modal-header bg-gradient">
+        <h3 id="profile-clientName">اسم العميل بالكامل</h3>
+        <button class="close-btn text-white" onclick="closeModal('clientProfileModal')">&times;</button>
+      </div>
+      <div class="modal-body profile-modal-body">
+        <!-- معلومات الاتصال السريعة -->
+        <div class="profile-details-grid">
+          <div class="profile-field">
+            <span class="p-label">رقم الهاتف:</span>
+            <span class="p-val text-outfit" id="profile-clientPhone">--</span>
+          </div>
+          <div class="profile-field">
+            <span class="p-label">الرقم القومي:</span>
+            <span class="p-val text-outfit" id="profile-clientNationalId">--</span>
+          </div>
+          <div class="profile-field">
+            <span class="p-label">البريد الإلكتروني:</span>
+            <span class="p-val text-outfit" id="profile-clientEmail">--</span>
+          </div>
+          <div class="profile-field full-width">
+            <span class="p-label">العنوان:</span>
+            <span class="p-val" id="profile-clientAddress">--</span>
+          </div>
+          <div class="profile-field full-width">
+            <span class="p-label">ملاحظات:</span>
+            <span class="p-val" id="profile-clientNotes">--</span>
+          </div>
+        </div>
+
+        <hr class="profile-divider">
+
+        <!-- تبويبات فرعية داخل الملف -->
+        <div class="profile-tabs">
+          <button class="p-tab active" onclick="switchProfileTab('profile-tab-cases')">قضايا العميل</button>
+          <button class="p-tab" onclick="switchProfileTab('profile-tab-finance')">الحسابات والمدفوعات</button>
+          <button class="p-tab" onclick="switchProfileTab('profile-tab-documents')">التوكيلات والمستندات</button>
+        </div>
+
+        <!-- محتوى قضايا العميل -->
+        <div id="profile-tab-cases" class="profile-tab-content active">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>رقم القضية</th>
+                  <th>موضوع القضية</th>
+                  <th>صفتنا بالدعوى</th>
+                  <th>المحكمة</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="profile-cases-list">
+                <!-- قضايا العميل -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- محتوى حسابات العميل -->
+        <div id="profile-tab-finance" class="profile-tab-content">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>القضية</th>
+                  <th>النوع</th>
+                  <th>البيان والوصف</th>
+                  <th>المبلغ</th>
+                </tr>
+              </thead>
+              <tbody id="profile-fin-list">
+                <!-- الحركات المالية للعميل -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- محتوى توكيلات ومستندات الموكل -->
+        <div id="profile-tab-documents" class="profile-tab-content">
+          <div class="client-attachments-section" style="display: flex; flex-direction: column; gap: 15px;">
+            <div class="file-upload-row">
+              <input type="file" id="client-file-upload" class="input-control" style="display:none;" onchange="uploadClientFile(event)">
+              <button class="btn btn-outline btn-sm w-full" onclick="document.getElementById('client-file-upload').click()">+ إضافة توكيل أو مستند للموكل (صورة/ملف)</button>
+            </div>
+            <!-- شبكة عرض الصور والمعاينة المباشرة -->
+            <div id="profile-attachments-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; max-height: 400px; overflow-y: auto; padding: 5px;">
+              <!-- سيتم ملؤه ديناميكياً بصور التوكيلات والمستندات -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('clientProfileModal')">إغلاق الملف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. نافذة عرض تفاصيل القضية والخط الزمني (Timeline) -->
+  <div id="caseDetailsModal" class="modal-overlay">
+    <div class="modal-box modal-lg">
+      <div class="modal-header bg-gradient">
+        <div>
+          <h3 id="detail-caseTitle">موضوع القضية</h3>
+          <span class="subtitle-badge" id="detail-caseNumber">رقم القضية: --</span>
+        </div>
+        <button class="close-btn text-white" onclick="closeModal('caseDetailsModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="case-info-columns">
+          <div class="info-side">
+            <h4>تفاصيل القضية الأساسية</h4>
+            <ul class="detail-list">
+              <li><strong>الموكل:</strong> <span id="detail-clientName">--</span></li>
+              <li><strong>صفتنا في القضية:</strong> <span id="detail-clientRole">--</span></li>
+              <li><strong>نوع الدعوى:</strong> <span id="detail-caseType" class="badge">--</span></li>
+              <li><strong>المحكمة / الدائرة:</strong> <span id="detail-court">--</span></li>
+              <li><strong>الخصم:</strong> <span id="detail-opponent">--</span></li>
+              <li><strong>محامي الخصم:</strong> <span id="detail-opponentLawyer">--</span></li>
+              <li><strong>تاريخ البدء:</strong> <span id="detail-startDate">--</span></li>
+              <li><strong>حالة القضية:</strong> <span id="detail-status" class="badge-status">--</span></li>
+            </ul>
+
+            <h4 class="mt-4">البيان والشرح القانوني</h4>
+            <p class="description-block" id="detail-description">لا يوجد شرح مضاف...</p>
+
+            <h4 class="mt-4">الموقف المالي للقضية</h4>
+            <div class="case-financial-bar">
+              <div class="fin-bar-item">
+                <span>الإيرادات المستلمة:</span>
+                <strong class="text-green" id="detail-fin-income">0 ج.م</strong>
+              </div>
+              <div class="fin-bar-item">
+                <span>الرسوم والمصاريف المنصرفة:</span>
+                <strong class="text-red" id="detail-fin-expense">0 ج.م</strong>
+              </div>
+            </div>
+
+            <h4 class="mt-4">مرفقات وملفات القضية</h4>
+            <div class="case-attachments-section">
+              <div class="file-upload-row">
+                <input type="file" id="case-file-upload" class="input-control" style="display:none;" onchange="uploadCaseFile(event)">
+                <button class="btn btn-outline btn-sm w-full" onclick="document.getElementById('case-file-upload').click()">+ إضافة مستند لمحفظة القضية</button>
+              </div>
+              <div class="attachments-list" id="detail-attachments-list" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+                <!-- قائمة المرفقات المرفوعة -->
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-side">
+            <h4>الجدول الزمني لجلسات القضية</h4>
+            <div class="case-timeline-wrapper" id="case-sessions-timeline">
+              <!-- خط زمني مخصص للجلسات -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('caseDetailsModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. نافذة معاينة وطباعة الفاتورة -->
+  <div id="invoicePrintModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>معاينة سند القبض/الصرف للطباعة</h3>
+        <button class="close-btn" onclick="closeModal('invoicePrintModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="invoice-paper" id="invoicePaper">
+          <div class="invoice-print-header">
+            <div class="office-details">
+              <h2 id="invoice-lawyer-name">أ. أحمد منصور المحامي</h2>
+              <p id="invoice-lawyer-title">محامٍ ومستشار قانوني</p>
+              <p id="invoice-lawyer-address">العنوان: مدينة نصر، القاهرة</p>
+              <p id="invoice-lawyer-phone">الهاتف: 0100xxxxxxxx</p>
+            </div>
+            <div class="invoice-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 50px; height: 50px; color: var(--accent-gold);">
+                <path d="M12 3v17M12 5l-8 3M12 5l8 3M4 8v2c0 2 2 4 4 4s4-2 4-4V8M12 8v2c0 2 2 4 4 4s4-2 4-4V8M6 21h12"/>
+              </svg>
+            </div>
+          </div>
+          <hr class="invoice-divider">
+          <h3 class="invoice-title" id="invoice-type-title">سند قبض أتعاب</h3>
+          
+          <div class="invoice-info-block">
+            <div class="info-row">
+              <span>تاريخ السند:</span>
+              <strong id="invoice-date">--/--/----</strong>
+            </div>
+            <div class="info-row">
+              <span>رقم السند المالي:</span>
+              <strong class="text-outfit" id="invoice-id">#000</strong>
+            </div>
+          </div>
+
+          <div class="invoice-body-block">
+            <div class="invoice-text-row">
+              <span>استلمنا من السيد/ة:</span>
+              <strong id="invoice-client-name">اسم العميل هنا</strong>
+            </div>
+            <div class="invoice-text-row">
+              <span>بصفته موكلاً في القضية:</span>
+              <strong id="invoice-case-number">رقم 123 لسنة 2026</strong>
+            </div>
+            <div class="invoice-text-row">
+              <span>مبلغ وقدره:</span>
+              <strong id="invoice-amount-arabic">فقط ألفا جنيه لا غير</strong>
+            </div>
+            <div class="invoice-text-row">
+              <span>قيمة:</span>
+              <strong id="invoice-desc">دفعة أولى من مقدم الأتعاب المتفق عليها</strong>
+            </div>
+            <div class="invoice-text-row">
+              <span>طريقة الدفع:</span>
+              <strong id="invoice-pay-method">نقداً</strong>
+            </div>
+          </div>
+
+          <div class="invoice-total-section">
+            <span>إجمالي المبلغ المستلم:</span>
+            <span class="total-val text-outfit" id="invoice-amount-val">0.00 ج.م</span>
+          </div>
+
+          <div class="invoice-footer">
+            <div class="sign-block-small">المستلم (المحامي)</div>
+            <div class="sign-block-small">المسدد (العميل)</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('invoicePrintModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="printInvoice()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          طباعة السند
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إرسال رسالة واتساب للعميل -->
+  <div id="whatsappModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header bg-gradient" style="background: linear-gradient(135deg, #128c7e, #25d366); color:#fff;">
+        <h3>إرسال تذكير وإشعار عبر واتساب</h3>
+        <button class="close-btn text-white" onclick="closeModal('whatsappModal')" style="color:white !important;">&times;</button>
+      </div>
+      <div class="modal-body" style="padding-top: 15px;">
+        <div class="form-group">
+          <label for="wa-client-name">المستلم (الموكل)</label>
+          <input type="text" id="wa-client-name" class="input-control" readonly style="background: rgba(255,255,255,0.05); color: var(--text-muted);">
+        </div>
+        <div class="form-group">
+          <label for="wa-client-phone">رقم الهاتف</label>
+          <input type="text" id="wa-client-phone" class="input-control text-outfit" placeholder="2010xxxxxxxx">
+          <span style="font-size:0.75rem; color:var(--text-muted); display:block; margin-top:4px;">ملاحظة: يجب كتابة الرقم برمز الدولة بدون أصفار في البداية (مثال: 2010... لمصر أو 966... للسعودية).</span>
+        </div>
+        <div class="form-group">
+          <label for="wa-template-select">اختر قالب الرسالة المعدّة</label>
+          <select id="wa-template-select" class="input-control select-input" onchange="loadWhatsAppTemplate()">
+            <option value="session">تذكير بموعد جلسة محاكمة قادمة</option>
+            <option value="payment">سند مالي (إثبات استلام أتعاب)</option>
+            <option value="doc_request">طلب أوراق ومستندات رسمية</option>
+            <option value="custom">رسالة حرة ومخصصة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="wa-message-text">نص الرسالة</label>
+          <textarea id="wa-message-text" class="input-control textarea-control" rows="6" style="font-family: inherit; font-size: 0.88rem; line-height: 1.5;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('whatsappModal')">إلغاء</button>
+        <button class="btn btn-success" onclick="executeSendWhatsApp()" style="background-color:#25d366; color:white; border-color:#25d366;">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon" style="width:16px; height:16px; margin-left: 6px;">
+            <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.202-1.362a9.92 9.92 0 0 0 4.808 1.238h.005c5.507 0 9.99-4.478 9.99-9.986 0-2.67-1.037-5.178-2.923-7.065C17.198 2.94 14.686 2 12.012 2zm5.727 14.122c-.314.887-1.543 1.63-2.13 1.68-.538.046-1.242.062-1.99-.177-3.076-1.026-5.067-4.108-5.221-4.31-.154-.203-1.254-1.657-1.254-3.158 0-1.502.784-2.24 1.062-2.54.278-.3.606-.375.808-.375.202 0 .404.002.58.01.183.007.43-.072.674.51.25.597.854 2.062.927 2.213.074.152.124.33.023.533-.102.203-.152.33-.3.508-.148.177-.312.395-.445.53-.148.148-.302.31-.13.605.173.296.768 1.258 1.65 2.04.137.121.263.22.38.307 1.135.836 1.785.736 2.06.417.135-.152.58-.675.832-1.014.252-.34.505-.28.854-.152.35.127 2.203 1.03 2.582 1.218.378.188.63.28.72.433.09.152.09.882-.224 1.77z"/>
+          </svg>
+          إرسال الآن عبر واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نظام التنبيهات المؤقتة (Toasts Container) -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- تحميل ملفات قاعدة البيانات والمنطق البرمجي -->
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+
+  <!-- ═══ نافذة رفع ملف للمكتبة القانونية ═══ -->
+  <div id="modalUploadFile" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header bg-gradient">
+        <h3>رفع ملف للمكتبة القانونية</h3>
+        <button class="close-btn text-white" onclick="closeModal('modalUploadFile')">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- منطقة السحب والإفلات -->
+        <div class="lib-drop-zone" id="libDropZone" onclick="document.getElementById('libFileInput').click()" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleLibraryDrop(event)">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--accent-gold);margin-bottom:12px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p style="font-weight:700;font-size:1rem">اسحب الملفات هنا أو انقر للاختيار</p>
+          <p style="color:var(--text-muted);font-size:0.8rem;margin-top:4px">يدعم PDF، Word، Excel، صور وجميع أنواع الملفات</p>
+          <input type="file" id="libFileInput" multiple style="display:none" onchange="handleLibraryFileSelect(this.files)">
+        </div>
+
+        <!-- قائمة الملفات المختارة -->
+        <div id="libSelectedFiles" style="display:none;margin-top:16px">
+          <p style="font-size:0.85rem;font-weight:700;margin-bottom:8px;color:var(--accent-gold)">الملفات المختارة:</p>
+          <div id="libFilesList" style="display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto"></div>
+        </div>
+
+        <!-- اختيار التصنيف -->
+        <div class="form-group" style="margin-top:16px">
+          <label>التصنيف القانوني</label>
+          <select id="libUploadCategory" class="input-control select-input">
+            <option value="civil">قانون مدني</option>
+            <option value="criminal">قانون جنائي</option>
+            <option value="commercial">قانون تجاري</option>
+            <option value="labor">قانون عمل</option>
+            <option value="administrative">قانون إداري</option>
+            <option value="contracts">📝 صيغ العقود والدعاوي</option>
+            <option value="other">متنوع / عام</option>
+          </select>
+        </div>
+
+        <!-- شريط التقدم -->
+        <div id="libUploadProgress" style="display:none;margin-top:12px">
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px" id="libUploadStatus">جاري الرفع...</p>
+          <div style="background:rgba(255,255,255,0.06);border-radius:20px;height:8px;overflow:hidden">
+            <div id="libProgressBar" style="height:100%;width:0%;background:var(--accent-gold-gradient);border-radius:20px;transition:width 0.3s ease"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modalUploadFile')">إلغاء</button>
+        <button class="btn btn-primary" onclick="startLibraryUpload()" id="libUploadBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          رفع الملفات
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ نافذة عرض PDF / الصورة ═══ -->
+  <div id="modalFileViewer" class="modal-overlay">
+    <div class="modal-box modal-lg" style="max-width:900px;height:90vh">
+      <div class="modal-header" style="background:rgba(0,0,0,0.3)">
+        <h3 id="fileViewerTitle">عرض الملف</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-outline btn-sm" id="openExternalBtn" onclick="openFileExternal()">فتح في التطبيق الافتراضي</button>
+          <button class="close-btn" onclick="closeModal('modalFileViewer')">×</button>
+        </div>
+      </div>
+      <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;height:calc(100% - 65px)">
+        <iframe id="fileViewerFrame" src="" style="width:100%;flex:1;border:none;background:#fff"></iframe>
+        <img id="fileViewerImage" src="" style="display:none;max-width:100%;max-height:100%;object-fit:contain;margin:auto">
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
